@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom                     | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | --------------------------------- | ----------------- | ---------------------------- |
+| Étudiant A | RASOAMANANA Toky  Lovatiana Manoa | ETU5106           | mxnoaa                       |
+| Étudiant B | RAZAFINANJA Maeva Iarantsoa       | ETU4711           | maevarazafinanja             |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/mxnoaa/cantine-s3--manoa---maeva-
 
 ---
 
@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Le navigateur peut etre contourne : on peut modifier la page ou envoyer une requete sans passer par le formulaire. Le serveur peut donc recevoir n'importe quoi. Il faut verifier en PHP pour ne jamais enregistrer de fausses donnees.
+2. Dans la requete SQL de `couvertsReserves` (`src/Validation.php`), avec `statut = 'confirmee'`. Si on l'oubliait, une annulation ne liberait pas les places. Mme Hanta verrait des refus « R4 » alors qu'il reste de la place.
+3. Pour que le message soit toujours le meme et previsible. Et on ne peut pas calculer avec une date (R3) avant d'avoir verifie qu'elle existe (R2). Exemple : couverts « 0 » et date de fin avant la date de debut. Deux regles sont violees (R1 et R2), mais seul « R1 » s'affiche, car R1 est verifiee en premier.
 
 ### Niveau 2
 

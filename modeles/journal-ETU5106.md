@@ -14,16 +14,19 @@
 | ---------------- | ----------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | 2026-12-21 13:40 | Dépôt public créé, premier commit « Projet de départ »                                                |                | Page d'accueil affichée                                            | Maeva a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
 | 2026-12-21 13:50 | Reponse aux questions du niveau 1                                                                     | 32d67d0        |                                                                    |                                                                                      |
-| 2026-12-21 14:38 | T1 : route POST /reserver (lecture du formulaire, enregistrement avec montant 0, message de resultat) | 32d67d0        | Test manuel : reservation valide enregistree, montant 0 Ar affiche | not tested yet                                                                       |
+| 2026-12-21 14:38 | T1 : route POST /reserver (lecture du formulaire, enregistrement avec montant 0, message de resultat) | 32d67d0        | Test manuel : reservation valide enregistree, montant 0 Ar affiche | Maeva a teste                                                                        |
+| 2026-12-21 14:56 | T2 : validation R1 et R2 (`Dates.php`, `Validation.php`, branchement dans la route)                   | 15ff260        | 1 a 14                                                             | Maeva a teste                                                                        |
+| 2026-12-21 15:15 | T6 : route POST /annuler/@id et regle R8 (`Annulation.php`)                                           |                | 10-11-13-18-19                                                     | not yet                                                                              |
+|                  |                                                                                                       |                |                                                                    |                                                                                      |
 |                  |                                                                                                       |                |                                                                    |                                                                                      |
 
 
 ## Difficultés rencontrées
 
-- **Date du jour.** J'avais écrit `date('Y-m-d')` et mes cas du 2 mars donnaient des résultats faux le jour de la séance. Cause : l'horloge du serveur n'est pas la date des jeux d'essai. Solution : lire `date_jour` dans le formulaire.
-- **Date inexistante.** `DateTime::createFromFormat` accepte `2026-02-30` et la transforme en 2 mars. Solution : reformater la date obtenue et la comparer au texte saisi.
-- **Annulation d'une réservation commencée.** J'avais oublié le cas d'un écart négatif. Le cas N2-17 de Miora l'a révélé.
+1. Quand je lancais `composer start`, la page mettait beaucoup de temps a charger.  
+2. Le cas N1-07 (couverts « 12,5 ») etait accepte au lieu d'etre refuse.
+3. Pour le numero 99 (N2-19), le code plantait au lieu d'afficher un refus.  
 
 ## Apprentissages
 
-Un jeu d'essai de limite (le 30 février, l'écart négatif) trouve des erreurs qu'un cas « normal » ne montre jamais. J'ai aussi compris pourquoi on garde la ligne annulée : le montant d'origine et la date d'annulation restent disponibles.
+

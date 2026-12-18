@@ -7,9 +7,10 @@
 
 ## Usages de l'IA
 
-| N°  | Date             | Outil   | Demande (résumé)                                                     | Réponse : gardée, modifiée ou rejetée (pourquoi)                                                                                                                                               | Vérification faite                                                                       | Hash du commit |
-| --- | ---------------- | ------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------- |
-| 1   | 2026-12-21 14:10 | Claude  | Comment lire les champs d'un formulaire POST avec Flight 3 ?         | **Gardée.** Même méthode que l'aide-mémoire de `NOTES.md` (`Flight::request()->data->getData()`).                                                                                              | Essai dans le navigateur avec N1-09 : la réservation apparaît dans la liste              | 9c41f2d        |
+| N°  | Date             | Outil  | Demande (résumé)                                                                                | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite                                                                                                                       | Hash du commit |
+| --- | ---------------- | ------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 1   | 2026-12-21 14:45 | Claude | verifier le nom, les couverts, le menu (R1) puis les dates (R2), et le brancher dans la route.` | rejetee                                          | Cas N1-01 a N1-14 testes a la main sur le site, avec `php bin/init-db.php` avant les cas acceptes                                        | 15ff260        |
+| 2   | 2026-12-21 15:10 | Claude | Cote index.php                                                                                  | Gardee                                           | J'ai teste a la main les cas N2-10 a N2-18, en relancant `php bin/init-db.php` avant chacun, car une reservation ne s'annule qu'une fois |                |
 
 
 

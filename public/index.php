@@ -12,6 +12,8 @@ use App\Database;
 use App\Validation;
 use App\ControleDisponibilite;
 use App\CalculMontant;
+use App\Annulation;
+use App\Dates;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -114,6 +116,69 @@ Flight::route('POST /reserver', function () {
         'saisie' => [],
         'dateJour' => $dateJour,
     ]);
+});
+
+// T6 : annulation avec remboursement (R8)
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $dateJour = trim((string) (Flight::request()->data->getData()['date_jour'] ?? ''));
+
+    // Reaffiche la page avec un message (petite fonction locale)
+    $afficher = function (string $message, string $type) use ($pdo, $dateJour) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $message,
+            'type' => $type,
+            'saisie' => [],
+            'dateJour' => $dateJour,
+        ]);
+    };
+
+    if (!Dates::estValide($dateJour)) {
+        $afficher('R8 : la date du jour doit etre au format AAAA-MM-JJ.', 'erreur');
+        return;
+    }
+
+    // Numero inconnu ?
+    $reservation = false;
+    if (preg_match('/^\d+$/', $id)) {
+        $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+        $stmt->execute([':id' => (int) $id]);
+        $reservation = $stmt->fetch();
+    }
+    if ($reservation === false) {
+        $afficher("R8 : la reservation n° $id n'existe pas.", 'erreur');
+        return;
+    }
+
+    // Deja annulee ?
+    if ($reservation['statut'] === 'annulee') {
+        $afficher("R8 : la reservation n° $id est deja annulee.", 'erreur');
+        return;
+    }
+
+    // Deja commencee ?
+    $pourcentage = Annulation::pourcentage(Dates::ecart($dateJour, $reservation['date_debut']));
+    if ($pourcentage === null) {
+        $afficher("R8 : la reservation n° $id a deja commence, on ne peut plus l'annuler.", 'erreur');
+        return;
+    }
+
+    // Annulation : on change le statut, on ne supprime rien
+    $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+
+    $stmt = $pdo->prepare(
+        "UPDATE reservations
+         SET statut = 'annulee', date_annulation = :jour, remboursement = :remb
+         WHERE id = :id"
+    );
+    $stmt->execute([':jour' => $dateJour, ':remb' => $remboursement, ':id' => (int) $id]);
+
+    $afficher(
+        "Reservation n° $id annulee : remboursement de " . number_format($remboursement, 0, '', ' ') . " Ar ($pourcentage %).",
+        'succes'
+    );
 });
 
 Flight::start();

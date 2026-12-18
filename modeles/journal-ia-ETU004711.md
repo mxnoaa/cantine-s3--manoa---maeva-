@@ -1,17 +1,27 @@
 # Journal IA : ETU004711
 
-- **Nom et prénom** : Razafinanja Maeva
-- **Numéro d'étudiant** : ETU004711
+- **Nom et prenom** : Razafinanja Maeva
+    
+- **Numero d'etudiant** : ETU004711
+    
 
 ## Usages de l'IA
 
-| N°  | Date       | Outil   | Demande (résumé)                                                                                                                                                    | Réponse : gardée, modifiée ou rejetée (pourquoi)                                                                                                                                                                                            | Vérification faite                                                                                   | Hash du commit |
-| --- | ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------- |
-| 1   | 2026-12-18 | ChatGPT | Aide à structurer l'implémentation de R3 et R4 en PHP : délai minimum de deux jours, calcul des couverts réservés et contrôle de disponibilité sur toute la période | **Adaptée.** La première proposition utilisait des objets de date ; elle a été corrigée pour analyser les dates transmises en paramètres et ne pas récupérer la date système. Le code doit rester conforme aux règles communes de l'énoncé. | Exécution de 7 essais rapportés dans le terminal : deux cas R3 et cinq cas R4, tous affichés `[OK]`. | 32d67d0        |
-| 2   | 2026-12-18 | ChatGPT | Aide à comprendre et appliquer la procédure Git imposée dans `AIDE-GIT.md`                                                                                          | **Gardée.** Application de la séquence demandée : `git pull`, modification et test, `git status`, `git add .`, `git commit`, puis `git push`.                                                                                               | Procédure relue avec les consignes du fichier `AIDE-GIT.md`.                                         | —              |
+|N°|Date|Outil|Demande (resume)|Reponse : gardee, modifiee ou rejetee|Verification faite|Hash du commit|
+|---|---|---|---|---|---|---|
+|1|2026-12-18|ChatGPT|Aide a structurer l'implementation de R3 et R4 en PHP : delai minimum de deux jours, calcul des couverts reserves et controle de disponibilite sur toute la periode|Adaptee pour respecter les regles communes sur les dates|7 essais executes : deux cas R3 et cinq cas R4, tous affiches OK|A completer apres le commit T3|
+|2|2026-12-18|ChatGPT|Aide a comprendre et appliquer la procedure Git imposee dans `AIDE-GIT.md`|Gardee. Application de la sequence Git demandee|Procedure relue avec les consignes de `AIDE-GIT.md`|—|
+|3|2026-12-18|ChatGPT|Aide a implementer le calcul du montant de reservation pour T5 avec une classe `CalculMontant`|Gardee apres adaptation au projet|Verification dans le navigateur : le calcul fonctionne et la reservation est enregistree|A completer apres le commit T5|
+|4|2026-12-18|ChatGPT|Aide au diagnostic de l'erreur HTTP 500 lors de l'enregistrement d'une reservation|Gardee. Ajout du fichier `src/CalculMontant.php` manquant|Verification PHP et nouvel essai de reservation : fonctionnement confirme|A completer apres le commit T5|
 
 ## Bilan personnel
 
-- Une précaution retenue : ne pas utiliser `date()` ou `time()` pour déterminer la date du jour ; la date doit provenir du formulaire.
-- Une partie du code à savoir expliquer : R4 parcourt chaque jour de la période, calcule les couverts des réservations confirmées qui couvrent ce jour, puis vérifie que l'ajout de la nouvelle réservation ne dépasse pas 120.
-- Les résultats des essais doivent être rejoués et vérifiés avec le binôme avant de considérer T3 comme définitivement validée.
+- Une precaution retenue : ne pas utiliser `date()` ou `time()` pour determiner la date du jour ; elle doit provenir du formulaire.
+    
+- Pour R4, le programme verifie les reservations confirmees pour chaque jour de la periode.
+    
+- Pour T5, la classe `CalculMontant` centralise le calcul du montant de reservation.
+    
+- Une erreur HTTP 500 peut provenir d'une classe manquante ou d'un probleme de chargement du fichier.
+    
+- Il faut tester le fonctionnement dans le navigateur apres chaque modification.

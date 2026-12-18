@@ -92,8 +92,17 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 2. Dans la requete SQL de `couvertsReserves` (`src/Validation.php`), avec `statut = 'confirmee'`. Si on l'oubliait, une annulation ne liberait pas les places. Mme Hanta verrait des refus « R4 » alors qu'il reste de la place.
 3. Pour que le message soit toujours le meme et previsible. Et on ne peut pas calculer avec une date (R3) avant d'avoir verifie qu'elle existe (R2). Exemple : couverts « 0 » et date de fin avant la date de debut. Deux regles sont violees (R1 et R2), mais seul « R1 » s'affiche, car R1 est verifiee en premier.
 
-### Niveau 2
+### niveau 2
 
-1. 
-2. 
-3. 
+1. Pourquoi garde-t-on l'argent en entiers (Ariary) plutot qu'en nombres a virgule ?
+	On utilise des entiers pour eviter les erreurs de precision des nombres a virgule. En PHP, le resultat de `0.1 + 0.2 == 0.3` est `false`, car les nombres decimaux ne sont pas toujours representes exactement en memoire. En utilisant des entiers en Ariary, on evite ces erreurs de calcul et de comparaison.
+
+2. Pourquoi marquer la reservation « annulee » plutot que de supprimer la ligne ?
+	On conserve la reservation avec le statut « annulee » pour garder un historique. Si on supprimait la ligne, on perdrait notamment :
+- Les informations sur le client et sa reservation.
+- La date et les details de la reservation, utiles pour consulter l'historique ou effectuer des statistiques.
+
+3. Pourquoi passer la date du jour en parametre plutot que de lire l'horloge du serveur ?**
+	Passer la date du jour en parametre rend les tests plus faciles et previsibles. Cela presente deux avantages :
+- On peut choisir une date precise pour tester differents cas, sans dependre de la date reelle.
+- Les tests donnent toujours le meme resultat, meme s'ils sont executes un autre jour.

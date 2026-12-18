@@ -10,11 +10,12 @@
 
 ## Journal des tâches
 
-| Date             | Tâche                                                  | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque)                                             |
-| ---------------- | ------------------------------------------------------ | -------------- | ------------------------------- | ------------------------------------------------------------------------------------ |
-| 2026-12-21 13:40 | Dépôt public créé, premier commit « Projet de départ » |                | Page d'accueil affichée         | Maeva a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
-| 2026-12-21 13:50 | Reponse aux questions du niveau 1                      |                |                                 |                                                                                      |
-| 2026-12-21 14:27 | T1 :                                                   |                |                                 |                                                                                      |
+| Date             | Tâche                                                                                                 | Hash du commit | Jeux d'essai vérifiés (numéros)                                    | Relecture croisée (qui a relu, remarque)                                             |
+| ---------------- | ----------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| 2026-12-21 13:40 | Dépôt public créé, premier commit « Projet de départ »                                                |                | Page d'accueil affichée                                            | Maeva a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
+| 2026-12-21 13:50 | Reponse aux questions du niveau 1                                                                     | 32d67d0        |                                                                    |                                                                                      |
+| 2026-12-21 14:38 | T1 : route POST /reserver (lecture du formulaire, enregistrement avec montant 0, message de resultat) | 32d67d0        | Test manuel : reservation valide enregistree, montant 0 Ar affiche | not tested yet                                                                       |
+|                  |                                                                                                       |                |                                                                    |                                                                                      |
 
 
 ## Difficultés rencontrées

@@ -8,10 +8,10 @@
 
 ## Journal des tâches
 
-| Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-|---|---|---|---|---|
-| 2026-12-18 | Mise en route : clonage du dépôt et vérification du lancement du site | — | Page d'accueil affichée | — |
-| 2026-12-18 | T3 : implémentation de R3 (délai minimum de 2 jours) et R4 (disponibilité de 120 couverts par jour) dans `src/ControleDisponibilite.php` | À compléter après le commit T3 | 7 essais exécutés : R3 début à J+2 accepté ; début à J+1 refusé ; R4 capacité exactement à 120 acceptée ; dépassement à 121 refusé ; réservations annulées ignorées ; période de plusieurs jours vérifiée ; dépassement sur un jour détecté | Relecture croisée à effectuer avec l'étudiant A |
+| Date       | Tâche                                                                                                                                    | Hash du commit | Jeux d'essai vérifiés (numéros)                                                                                                                                                                                                             | Relecture croisée (qui a relu, remarque)        |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 2026-12-18 | Mise en route : clonage du dépôt et vérification du lancement du site                                                                    | —              | Page d'accueil affichée                                                                                                                                                                                                                     | —                                               |
+| 2026-12-18 | T3 : implémentation de R3 (délai minimum de 2 jours) et R4 (disponibilité de 120 couverts par jour) dans `src/ControleDisponibilite.php` | 32d67d0        | 7 essais exécutés : R3 début à J+2 accepté ; début à J+1 refusé ; R4 capacité exactement à 120 acceptée ; dépassement à 121 refusé ; réservations annulées ignorées ; période de plusieurs jours vérifiée ; dépassement sur un jour détecté | Relecture croisée à effectuer avec l'étudiant A |
 
 ## Difficultés rencontrées
 

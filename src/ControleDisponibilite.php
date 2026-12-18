@@ -83,4 +83,30 @@ class ControleDisponibilite
 
         return true;
     }
+
+
+    public static function verifierB1(
+        PDO $pdo,
+        string $client,
+        string $dateDebut,
+        string $dateFin
+    ): bool {
+        $sql = "
+            SELECT COUNT(*)
+            FROM reservations
+            WHERE statut = 'confirmee'
+            AND LOWER(TRIM(client)) = LOWER(TRIM(:client))
+            AND date_debut <= :date_fin
+            AND date_fin >= :date_debut
+        ";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':client' => $client,
+            ':date_debut' => $dateDebut,
+            ':date_fin' => $dateFin,
+        ]);
+
+        return (int) $stmt->fetchColumn() === 0;
+    }
 }

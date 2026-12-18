@@ -17,7 +17,6 @@ use App\Dates;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
-// Page d'accueil
 Flight::route('GET /', function () {
     $pdo = Database::connexion();
 
@@ -31,7 +30,6 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// Enregistrement d'une reservation
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $d = Flight::request()->data->getData();
@@ -43,11 +41,9 @@ Flight::route('POST /reserver', function () {
     $fin = trim((string) ($d['date_fin'] ?? ''));
     $dateJour = trim((string) ($d['date_jour'] ?? date('Y-m-d')));
 
-    // R1 et R2
     $erreur = Validation::r1($pdo, $client, $couvertsTexte, $menu)
         ?? Validation::r2($debut, $fin);
 
-    // R3
     if (
         $erreur === null &&
         !ControleDisponibilite::verifierR3($dateJour, $debut)
@@ -55,7 +51,6 @@ Flight::route('POST /reserver', function () {
         $erreur = 'R3 : le debut doit etre au moins 2 jours apres la date du jour.';
     }
 
-    // R4
     $couverts = (int) trim($couvertsTexte);
 
     if (
@@ -65,7 +60,6 @@ Flight::route('POST /reserver', function () {
         $erreur = 'R4 : le nombre de couverts disponibles est insuffisant.';
     }
 
-    // Affichage des erreurs
     if ($erreur !== null) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -78,7 +72,6 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    // R5, R6 et R7
     $montant = CalculMontant::calculer(
         $pdo,
         $couverts,
@@ -88,7 +81,6 @@ Flight::route('POST /reserver', function () {
         $dateJour
     );
 
-    // Enregistrement
     $stmt = $pdo->prepare(
         "INSERT INTO reservations
         (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
@@ -105,7 +97,6 @@ Flight::route('POST /reserver', function () {
         ':jour' => $dateJour,
     ]);
 
-    // Message de succes
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
@@ -118,12 +109,10 @@ Flight::route('POST /reserver', function () {
     ]);
 });
 
-// T6 : annulation avec remboursement (R8)
 Flight::route('POST /annuler/@id', function (string $id) {
     $pdo = Database::connexion();
     $dateJour = trim((string) (Flight::request()->data->getData()['date_jour'] ?? ''));
 
-    // Reaffiche la page avec un message (petite fonction locale)
     $afficher = function (string $message, string $type) use ($pdo, $dateJour) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -140,7 +129,6 @@ Flight::route('POST /annuler/@id', function (string $id) {
         return;
     }
 
-    // Numero inconnu ?
     $reservation = false;
     if (preg_match('/^\d+$/', $id)) {
         $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
@@ -152,20 +140,17 @@ Flight::route('POST /annuler/@id', function (string $id) {
         return;
     }
 
-    // Deja annulee ?
     if ($reservation['statut'] === 'annulee') {
         $afficher("R8 : la reservation n° $id est deja annulee.", 'erreur');
         return;
     }
 
-    // Deja commencee ?
     $pourcentage = Annulation::pourcentage(Dates::ecart($dateJour, $reservation['date_debut']));
     if ($pourcentage === null) {
         $afficher("R8 : la reservation n° $id a deja commence, on ne peut plus l'annuler.", 'erreur');
         return;
     }
 
-    // Annulation : on change le statut, on ne supprime rien
     $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
 
     $stmt = $pdo->prepare(
